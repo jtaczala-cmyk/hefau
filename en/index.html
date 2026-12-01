@@ -1866,7 +1866,7 @@ async function handleEvents(ev) {
     var e = ev[n];
     if (e.t === 'cap') {
       var at = posXY(e.at), b = posXY(0, e.p, e.i); burst(at.x, at.y, e.p ? '#22e0d0' : '#ffb02e', 26); sandBurst(at.x, at.y, 40); glyphBurst(at.x, at.y, 5, e.p === 1); ringWave(at.x, at.y, e.p ? '#22e0d0' : '#ffb02e', G.tokR * 0.5, G.tokR * 2.6); shake(); sfx('capture'); vib('capture');
-      banner(t('captured'), t('capturedSub'), 1000); initDisp();
+      banner(t('captured'), '', 1000); initDisp();
       await anim(450, function (q) { disp[e.p][e.i] = { x: lerp(at.x, b.x, q), y: lerp(at.y, b.y, q) - Math.sin(q * Math.PI) * 40, s: 1 - q * 0.4 }; });
       disp[e.p][e.i] = { hidden: true }; renderUI(); await wait(250); disp[e.p][e.i] = null;
     } else if (e.t === 'home') { burst(G.c, G.c, '#ffdf7e', 30); glyphBurst(G.c, G.c, 7, false); ringWave(G.c, G.c, '#ffe39a', G.headR * 0.6, G.headR * 2); sfx('head'); banner(t('reachedHead'), '', 900); await wait(500); }
@@ -1877,7 +1877,7 @@ async function afterTurn() {
   if (!S || S.phase === 'over') return;
   var r = MC.nextTurn(S); save(); renderUI();
   busy = true;
-  if (r.extra) { banner(t('extra'), t('extraSub'), 1000); sfx('good'); await wait(900); }
+  if (r.extra) { banner(t('extra'), '', 1000); sfx('good'); await wait(900); }
   else if (S.mode === '2p') { banner(t('turnOf', { name: pname(S.turn) }), t('passPhone'), 1100); sfx('turn'); await wait(700); }
   else if (isOnline()) { banner(S.turn === NET.me ? t('yourTurn') : t('oppTurn'), '', 1000); sfx('turn'); await wait(600); }
   busy = false;
